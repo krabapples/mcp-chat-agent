@@ -1,0 +1,17 @@
+services:
+  agent:
+    build: .
+    restart: unless-stopped
+    environment:
+      GATEWAY_BASE_URL: ${GATEWAY_BASE_URL}
+      GATEWAY_API_KEY: ${GATEWAY_API_KEY}
+      MODEL: ${MODEL:-gpt-4o-mini}
+      MCP_ENABLED: ${MCP_ENABLED:-false}
+      UI_TITLE: ${UI_TITLE:-Agent Chat}
+      UI_SUBTITLE: ${UI_SUBTITLE:-}
+      SYSTEM_PROMPT: ${SYSTEM_PROMPT:-You are a concise, helpful assistant.}
+      EXTRA_HEADERS: ${EXTRA_HEADERS:-}
+      CONTEXT7_API_KEY: ${CONTEXT7_API_KEY:-}
+      MAX_TOOL_STEPS: ${MAX_TOOL_STEPS:-6}
+    ports:
+      - "${PORT:-8100}:8000"
